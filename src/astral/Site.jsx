@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Dome from './Dome';
 import Field from './Field';
 
@@ -32,7 +32,22 @@ const GROUPS = [
   ['Tools', 'Git, GitHub, Postman, VS Code'],
 ];
 
+// Screenshots: public/shots/<file>.png. Results: add real, measured figures only, e.g. 'Loads in 1.2 s'
+const SHOTS = { QuickStay: 'quickstay', 'Pharma Distributor': 'pharma', 'GST & EMI Calculator': 'gst', 'E-Commerce': 'ecommerce', Weather: 'weather' };
+const RESULTS = { QuickStay: [], 'Pharma Distributor': [], 'GST & EMI Calculator': [], 'E-Commerce': [], Weather: [] };
+const glow = e => {
+  const b = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--x', e.clientX - b.left + 'px');
+  e.currentTarget.style.setProperty('--y', e.clientY - b.top + 'px');
+};
+
 export default function Site() {
+  const [resume, setResume] = useState(false);
+  useEffect(() => {
+    fetch('/resume.pdf', { method: 'HEAD' })
+      .then(r => setResume(r.ok && (r.headers.get('content-type') || '').includes('pdf')))
+      .catch(() => {});
+  }, []);
   useEffect(() => {
     const show = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.1 });
     document.querySelectorAll('.rv').forEach(el => show.observe(el));
@@ -56,7 +71,7 @@ export default function Site() {
           <h1>Premanand<br />Londhe</h1>
           <div>
             <p>Full stack developer building web apps with the MERN stack.</p>
-            <div className="links"><a className="pill" href="#work">See my work</a><a className="pill line" href="#contact">Contact me</a></div>
+            <div className="links"><a className="pill" href="#work">See my work</a><a className="pill line" href="#contact">Contact me</a>{resume && <a className="pill line" href="/resume.pdf" download="Premanand-Londhe-Resume.pdf">Download resume</a>}</div>
           </div>
         </div>
       </div>
@@ -72,11 +87,16 @@ export default function Site() {
           <h2 className="rv">Selected work</h2>
           <div className="grid">
             {PROJECTS.map(([name, text, tech, code, live]) => (
-              <article key={name} className="rv">
+              <article key={name} className={name === 'QuickStay' ? 'rv flag' : 'rv'} onPointerMove={glow}>
+                <div className="shot" data-name={name}><img src={`/shots/${SHOTS[name]}.png`} alt={`Screenshot of ${name}`} loading="lazy" onError={e => e.currentTarget.remove()} /></div>
+                <div className="info">
+                {name === 'QuickStay' && <span className="tag">Flagship project</span>}
                 <h3>{name}</h3>
                 <p>{text}</p>
+                {RESULTS[name].length > 0 && <ul className="wins">{RESULTS[name].map(r => <li key={r}>{r}</li>)}</ul>}
                 <small>{tech}</small>
                 {code && <div className="links"><a href={live} target="_blank" rel="noreferrer">Open live site</a><a href={code} target="_blank" rel="noreferrer">View code</a></div>}
+                </div>
               </article>
             ))}
           </div>
@@ -97,7 +117,7 @@ export default function Site() {
           <h2>Let’s build something.</h2>
           <div>
             <a className="pill" href={'mailto:' + MAIL}>Email me</a>
-            <div className="links"><a href={GH}>GitHub</a><a href={IN}>LinkedIn</a><a href="tel:+918624853376">+91 8624853376</a></div>
+            <div className="links"><a href={GH}>GitHub</a><a href={IN}>LinkedIn</a></div>
           </div>
         </section>
       </main>

@@ -6,7 +6,7 @@ export default function Dome() {
   useEffect(() => {
     const c = ref.current, x = c.getContext('2d');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const colors = ['#ffffff', '#9fc8ff', '#5b8fd9', '#35608f', '#ffc99a'];
+    const colors = ['#fff8ea', '#e6cf9f', '#c2a15f', '#7d6a45', '#ffffff'];
     let w, h, R, id, start;
     const dots = Array.from({ length: 9000 }, (_, i) => ({
       u: Math.random(), d: Math.random() ** 2.1, s: Math.random() ** 3 * 2.2 + 0.5,

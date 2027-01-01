@@ -68,7 +68,7 @@ export default function Site() {
       <div id="top" className="hero">
         <Dome />
         <div className="intro wrap">
-          <h1>Premanand<br />Londhe</h1>
+          <h1>Premanand<br /><em>Londhe</em></h1>
           <div>
             <p>Full stack developer building web apps with the MERN stack.</p>
             <div className="links"><a className="pill" href="#work">See my work</a><a className="pill line" href="#contact">Contact me</a>{resume && <a className="pill line" href="/resume.pdf" download="Premanand-Londhe-Resume.pdf">Download resume</a>}</div>

@@ -36,7 +36,7 @@ export default function Field() {
         const Y = p[1] * Math.cos(ax) - Z * Math.sin(ax), D = p[1] * Math.sin(ax) + Z * Math.cos(ax);
         const q = 3 / (3 + D), d = q * q * 1.5;
         x.globalAlpha = Math.max(0.08, Math.min(0.85, q - 0.4));
-        x.fillStyle = i % 29 === 0 ? '#ffc99a' : i % 3 ? '#6fa8f0' : '#dcebff';
+        x.fillStyle = i % 29 === 0 ? '#ffffff' : i % 3 ? '#c2a15f' : '#f3e6c8';
         x.fillRect(cx + X * s * q, h / 2 + Y * s * q, d, d);
       }
       id = requestAnimationFrame(draw);

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -89,3 +90,35 @@ article.flag{grid-column:1/-1;flex-direction:row}
 article:nth-child(2),article:nth-child(3){grid-column:span 3}
 article:nth-child(n+4){grid-column:span 3}
 @media(max-width:900px){article:nth-child(n){grid-column:1/-1}article.flag{flex-direction:column}.flag .shot{flex:none;min-height:0;aspect-ratio:16/9}}
+
+/* premium theme: warm black, ivory, champagne gold */
+:root{--bg:#0b0a09;--ivory:#f4efe6;--soft:#cfc8bb;--gold:#cfb278;--line:#cfb27833}
+body,header,.preload{background:var(--bg);color:var(--ivory)}
+body{font-family:Manrope,system-ui,sans-serif;font-size:17px}
+h1,h2,h3,.brand,.big,.preload div,.shot::before{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+header{border-bottom:1px solid var(--line)}
+header a,.links a{color:var(--ivory)}
+article p,#about p:not(.big),.cols p,.cols li{color:var(--soft)}
+h2,small,.tag{color:var(--gold)}
+small,.tag{letter-spacing:.02em}
+section{border-top-color:var(--line)}
+.pill,header .pill{background:var(--gold);color:#15110a;font-weight:600}
+.pill.line{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1px var(--gold)}
+article{background:#131110ee;border-color:var(--line)}
+article:hover{border-color:var(--gold);box-shadow:0 22px 60px #cfb27826}
+article::after{background:radial-gradient(280px at var(--x,50%) var(--y,0%),#cfb27824,transparent 70%)}
+.shot{background:linear-gradient(135deg,#2a2317,#100e0c)}
+.shot::before{color:var(--gold)}
+:focus-visible{outline-color:var(--gold)}
+.preload i{background:linear-gradient(90deg,#8d7443,#f4e3b8)}
+
+/* text decoration */
+h1 em{font-style:italic;color:var(--gold)}
+section>h2::after{content:'';display:block;width:48px;height:2px;margin-top:.8rem;background:var(--gold)}
+nav a,.links a:not(.pill),.brand{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;padding-bottom:3px;text-decoration:none;transition:background-size .35s}
+nav a:hover,.links a:not(.pill):hover,.brand:hover,nav a:focus-visible,.links a:not(.pill):focus-visible{background-size:100% 1px}
+article .links a{background-size:100% 1px}
+
+/* keep dark text on gold buttons */
+a.pill:not(.line),header a.pill{color:#15110a}
+a.pill:not(.line):hover{background:#e2c995;opacity:1}

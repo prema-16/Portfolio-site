@@ -122,3 +122,38 @@ article .links a{background-size:100% 1px}
 /* keep dark text on gold buttons */
 a.pill:not(.line),header a.pill{color:#15110a}
 a.pill:not(.line):hover{background:#e2c995;opacity:1}
+article:nth-child(6){grid-column:1/-1}
+
+/* hero role, skills, timeline, contact */
+.intro p.role{font-family:Fraunces,Georgia,serif;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.2;color:var(--ivory);margin-bottom:.8rem}
+.grid article:not(.flag){grid-column:span 2}
+.skillset{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.group{border:1px solid var(--line);border-radius:14px;padding:1.4rem;background:#131110dd}
+.group ul{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.group li{padding:.25rem .9rem;border:1px solid var(--line);border-radius:99px;color:var(--ivory);font-size:.95rem}
+.group.next{border-style:dashed;border-color:var(--gold)}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:1.5rem}
+.timeline b{font:400 1.8rem Fraunces,Georgia,serif;color:var(--gold)}
+.timeline li>div{position:relative;border-left:1px solid var(--line);padding:0 0 2.8rem 2rem}
+.timeline li>div::before{content:'';position:absolute;left:-6px;top:.7rem;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.timeline li:last-child>div{padding-bottom:0}
+.timeline p{color:var(--soft);max-width:62ch;margin-top:.4rem}
+.reach{display:grid;gap:.8rem;width:min(420px,100%)}
+.profile{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:1.2rem 1.4rem;border:1px solid var(--line);border-radius:14px;color:var(--ivory);text-decoration:none;background:#131110dd;transition:border-color .3s,translate .3s}
+.profile:hover{border-color:var(--gold);translate:0 -3px}
+.profile span{color:var(--soft)}
+.reach .pill{text-align:center}
+@media(max-width:900px){.grid article:not(.flag){grid-column:auto}}
+@media(max-width:560px){.timeline li{grid-template-columns:1fr;gap:.3rem}}
+
+/* timeline polish */
+.timeline p{font-size:1.15rem;line-height:1.75}
+.timeline li>div{border-left:0;padding-bottom:4.5rem}
+/* connecting line from one marker to the next */
+.timeline li:not(:last-child)>div::after{content:'';position:absolute;left:-1px;top:1.4rem;bottom:-.7rem;width:1px;background:linear-gradient(#cfb278aa,#cfb27866)}
+/* the current year glows */
+.timeline li:last-child b{color:#f6e3b4;text-shadow:0 0 18px #cfb278aa}
+.timeline li:last-child>div::before{background:#f6e3b4;animation:beacon 2.4s ease-out infinite}
+@keyframes beacon{0%{box-shadow:0 0 10px 2px #cfb278,0 0 0 0 #cfb278aa}100%{box-shadow:0 0 10px 2px #cfb278,0 0 0 16px #cfb27800}}
+@media(prefers-reduced-motion:reduce){.timeline li:last-child>div::before{animation:none;box-shadow:0 0 12px 3px #cfb278}}
